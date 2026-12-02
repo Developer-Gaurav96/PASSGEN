@@ -1,0 +1,81 @@
+@font-face {
+    font-family: "Geist";
+    src: url("/static/fonts/Geist-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Geist";
+    src: url("/static/fonts/Geist-Italic-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Geist", sans-serif;
+}
+
+.header{
+    width: 100%;
+    border-bottom: 1px solid #252A32;
+    background-color: #0D0F12;
+}
+
+.container{
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.header-content{
+    min-height: 76;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon{
+    width: 34px;
+    height: 34px;
+}
+
+.brand-text h2{
+    color: #F2F4F7;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}   
+
+.brand-text p{
+    color: #A1A8B3;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.theme-toggle{
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #171A20;
+    border: 1px solid #252A32;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.theme-toggle img{
+    width: 19px;
+    height: 19px;
+}
