@@ -28,15 +28,25 @@ body {
     background-color: #0D0F12;
 }
 
+body{
+    min-height: 100vh;
+    background-color: #0D0F12;
+    color: #F2F4F7;
+}
+
+.main-content{
+    padding: 56px 0 48px;
+}
+
 .container{
     width: min(1120px, 90%);
     margin: 0 auto;
 }
 
 .header-content{
-    min-height: 76;
+    min-height: 76px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -78,4 +88,74 @@ body {
 .theme-toggle img{
     width: 19px;
     height: 19px;
+}
+
+.hero{
+    margin-bottom: 36px;
+}
+
+.hero h1{
+    font-size: 36px;
+    font-weight: 650;
+    line-height: 1.2;
+    color: #F2F4F7;
+}
+
+.hero p{
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #A1A8B3;
+}
+
+.generator-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.generator-card{
+    background-color: #171A20;
+    border: 1px solid #252A32;
+    border-radius: 16px;
+    padding: 28px;
+    min-width: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .generator-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .generator-card {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 40px 0 32px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .generator-card {
+        padding: 18px;
+    }
 }
