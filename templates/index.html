@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,34 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PASSGEN - Simple. Secure. Yours.</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </head>
 
 <body>
     <header class="header">
-        <main class="main-content">
-            <div class="container">
-
-                <section class="hero">
-                    <h1>Create stronger passwords.</h1>
-                    <p>Generate secure passwords and memorable passphrase in seconds.</p>
-                </section>
-
-                <div class="generator-grid">
-                    <section class="generator-card">
-
-                    </section>
-
-                    <section class="generator-card"></section>
-                </div>
-
-            </div>
-        </main>
         <div class="container header-content">
 
-            <!-- Brand -->
             <div class="brand">
-
                 <div class="brand-icon">
                     <img src="{{ url_for('static', filename='icons/shield-check-broken.svg') }}" alt="PASSGEN logo">
                 </div>
@@ -42,16 +22,78 @@
                     <h2>PASSGEN</h2>
                     <p>Simple. Secure. Yours.</p>
                 </div>
-
             </div>
 
-            <!-- Theme Toggle -->
             <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
                 <img src="{{ url_for('static', filename='icons/sun.svg') }}" alt="">
             </button>
 
         </div>
     </header>
+
+    <main class="main-content">
+        <div class="container">
+
+            <section class="hero">
+                <h1>Create stronger passwords.</h1>
+                <p>Generate secure passwords and memorable passphrases in seconds.</p>
+            </section>
+
+            <div class="generator-grid">
+
+                <section class="generator-card">
+
+                    <div class="card-header">
+                        <div class="card-title">
+                            <img src="{{ url_for('static', filename='icons/lock-line.svg') }}" alt="" class="card-icon">
+
+                            <div>
+                                <h2>Password Generator</h2>
+                                <p>Create a strong, random password.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="password-display">
+                        <span class="password-value" id="passwordOutput">
+                            Password wil appear here
+                        </span>
+
+                        <button 
+                            class="copy-button"
+                            id="copyPassword"
+                            type="button"
+                            aria-label="Copy password">
+
+                            <img src="{{ url_for('static', filename='icons/copy.svg') }}" alt="">
+
+                        </button>
+                    </div>
+
+                    <div class="strength-section">
+
+                        <div class="strength-info">
+                            <span>Password strength</span>
+                            <span class="strenght-label" id="strengthLabel">Not generated</span>
+                        </div>
+
+                        <div class="strength-track">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        
+                    </div>  
+
+                </section>
+
+                <section class="generator-card">
+
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 
 </html>
