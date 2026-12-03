@@ -49,5 +49,42 @@ def generate_password_route():
     if not isinstance(data, dict):
         return jsonify({"error": "Invalid request data"}), 400
 
+    required_fields = {"length", "uppercase", "lowercase", "numbers", "symbols"}
+
+    if not required_fields.issubset(data):
+        return jsonify({"error": "Missing required fields"}), 400
+
+    length = data["length"]
+    use_uppercase = data["uppercase"]
+    use_lowercase = data["lowercase"]
+    use_numbers = data["numbers"]
+    use_symbols = data["symbols"]
+
+    if type(length) is not int or not 8 <= length <= 64:
+        return jsonify({"error": "Password length must be between 8 and 64"}), 400
+
+    if any(type(value) is not bool for value in (
+    use_uppercase,
+    use_lowercase,
+    use_numbers,
+    use_symbols
+)):
+        return jsonify({"error": "Invalid character selection"}), 400
+
+    if not any((use_uppercase, use_lowercase, use_numbers, use_symbols)):
+        return jsonify({"error": "Select at least one character type"}), 400
+
+    password = generate_password(
+        length,
+        use_uppercase,
+        use_lowercase,
+        use_numbers,
+        use_symbols
+    )
+
+    if password is None:
+        return jsonify({"error": "Password generation failed"}), 400
+
+    return jsonify({"password": password})
 if __name__ == "__main__":
     app.run(debug=True)
