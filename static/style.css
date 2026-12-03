@@ -420,3 +420,36 @@ body {
     overflow-wrap: anywhere;
     letter-spacing: 0.3px;
 }
+
+.generate-button{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: var(--accent-primary);
+    color: #0D0F12;
+    border: 1px solid var(--accent-primary);
+    border-radius: 10px;
+    font-family: "Geist", sans-serif;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2 ease ;
+}
+
+.generate-button:hover{
+    background: #1DB77A;
+    transform: translateY(-1px);
+}
+
+.generate-button:active{
+    transform: translateY(0);
+}
+
+.generate-button img{
+    width: 17px;
+    height: 17px;
+}
