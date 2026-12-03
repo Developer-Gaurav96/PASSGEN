@@ -196,7 +196,7 @@ body {
     color: var(--text-secondary)
 }
 
-.password-display{
+.password-display {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -208,14 +208,14 @@ body {
     min-height: 60px;
 }
 
-.password-value{
+.password-value {
     font-family: monospace;
     font-size: 15px;
     color: var(--text-primary);
     overflow-wrap: anywhere;
 }
 
-.copy-button{
+.copy-button {
     width: 36px;
     height: 36px;
     flex-shrink: 0;
@@ -227,16 +227,16 @@ body {
     cursor: pointer;
 }
 
-.copy-button img{
+.copy-button img {
     width: 17px;
     height: 17px;
 }
 
-.strength-section{
+.strength-section {
     margin-top: 20px;
 }
 
-.strength-info{
+.strength-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -245,12 +245,12 @@ body {
     color: var(--text-secondary);
 }
 
-.strength-label{
+.strength-label {
     color: var(--text-primary);
     font-weight: 600;
 }
 
-.strength-track{
+.strength-track {
     width: 100%;
     height: 6px;
     background: var(--border-primary);
@@ -258,9 +258,165 @@ body {
     overflow: hidden;
 }
 
-.strength-bar{
+.strength-bar {
     width: 0%;
-    width: 100%;
+    height: 100%;
     background: var(--accent-primary);
     border-radius: inherit;
+}
+
+.length-header label {
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--text-primary);
+}
+
+.length-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-primary);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 7px;
+    padding: 5px 10px;
+}
+
+.length-section input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 20px;
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+.length-section input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: var(--border-primary);
+    border-radius: 10px;
+}
+
+.length-section input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: -6px;
+    background: var(--accent-primary);
+    border: 3px solid var(--bg-card);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--accent-primary);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.length-section input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 4px rgba(34, 199, 133, 0.15);
+}
+
+.length-section input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: var(--border-primary);
+    border-radius: 10px;
+}
+
+.length-section input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: var(--accent-primary);
+    border: 3px solid var(--bg-card);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.options-section {
+    margin-top: 28px;
+}
+
+.options-section h3 {
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.option-item:hover {
+    border-color: var(--accent-primary);
+}
+
+.option-item input {
+    appearance: none;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    border: 1px solid var(--text-secondary);
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.option-item input:checked {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.option-item input:checked::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid #0D0F12;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+}
+
+
+.length-section {
+    margin-top: 28px;
+}
+
+.length-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.option-item:focus-within {
+    border-color: var(--accent-primary);
+    outline: 2px solid rgba(34, 199, 133, 0.15);
+    outline-offset: 2px;
+}
+
+.password-value {
+    font-family: "Geist Mono", monospace;
+    font-size: 15px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+    letter-spacing: 0.3px;
 }

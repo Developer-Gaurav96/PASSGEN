@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -59,11 +58,7 @@
                             Password wil appear here
                         </span>
 
-                        <button 
-                            class="copy-button"
-                            id="copyPassword"
-                            type="button"
-                            aria-label="Copy password">
+                        <button class="copy-button" id="copyPassword" type="button" aria-label="Copy password">
 
                             <img src="{{ url_for('static', filename='icons/copy.svg') }}" alt="">
 
@@ -80,8 +75,45 @@
                         <div class="strength-track">
                             <div class="strength-bar" id="strengthBar"></div>
                         </div>
-                        
-                    </div>  
+
+                    </div>
+
+                    <div class="length-section">
+
+                        <div class="options-section">
+                            <h3>Character types</h3>
+
+                            <div class="options-grid">
+                                <label class="option-item">
+                                    <input type="checkbox" id="uppercase" checked>
+                                    <span>Uppercase (A–Z)</span>
+                                </label>
+
+                                <label class="option-item">
+                                    <input type="checkbox" id="lowercase" checked>
+                                    <span>Lowercase (a–z)</span>
+                                </label>
+
+                                <label class="option-item">
+                                    <input type="checkbox" id="numbers" checked>
+                                    <span>Numbers (0–9)</span>
+                                </label>
+
+                                <label class="option-item">
+                                    <input type="checkbox" id="symbols" checked>
+                                    <span>Symbols (!@#$)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="length-header">
+                            <label for="passwordLength">Password length</label>
+                            <span class="length-value" id="lengthValue">16</span>
+                        </div>
+
+
+                        <input type="range" id="passwordLength" min="8" max="64" value="16" step="1">
+                    </div>
 
                 </section>
 
