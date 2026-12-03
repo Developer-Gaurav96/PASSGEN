@@ -1,6 +1,16 @@
 from flask import Flask, render_template, request, jsonify
 import secrets
 import string
+from pathlib import Path
+
+WORDLIST_PATH = Path(__file__).parent / "wordlist.txt"
+
+with open(WORDLIST_PATH, "r", encoding="utf-8") as file:
+    WORD_LIST = [
+        line.split()[1]
+        for line in file
+        if line.strip()
+    ]
 
 app = Flask(__name__)
 
@@ -43,6 +53,17 @@ def generate_password(length, use_uppercase, use_lowercase, use_numbers, use_sym
 
     return "".join(password)
 
+def generate_passphrase(word_count):
+    if type(word_count) is not int or not 3 <= word_count <= 6:
+        return None
+
+    words = [
+        secrets.choice(WORD_LIST)
+        for _ in range(word_count)
+    ]
+
+    return "-".join(words)
+
 @app.route("/generate-password", methods=["POST"])
 def generate_password_route():
     data = request.get_json(silent=True)
@@ -84,7 +105,27 @@ def generate_password_route():
 
     if password is None:
         return jsonify({"error": "Password generation failed"}), 400
-
+    
     return jsonify({"password": password})
+
+@app.route("/generate-passphrase", methods=["POST"])
+def generate_passphrase_route():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid request data"}), 400
+
+    word_count = data.get("word_count")
+
+    if type(word_count) is not int or not 3 <= word_count <= 6:
+        return jsonify({"error": "Word count must be between 3 and 6"}), 400
+
+    passphrase = generate_passphrase(word_count)
+
+    if passphrase is None:
+        return jsonify({"error": "Passphrase generation failed"}), 400
+
+    return jsonify({"passphrase": passphrase})
+
 if __name__ == "__main__":
     app.run(debug=True)
