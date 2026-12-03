@@ -22,6 +22,9 @@ const copyPassphraseButton = document.getElementById("copyPassphrase");
 const clearPasswordButton = document.getElementById("clearPassword");
 const clearPassphraseButton = document.getElementById("clearPassphrase");
 
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle.querySelector(".icon");
+
 function calculatePasswordStrength(password) {
     let score = 0;
 
@@ -131,6 +134,36 @@ function updateClearButton(button, output, placeholder) {
     const hasValue = output.textContent.trim() !== placeholder;
     button.classList.toggle("has-value", hasValue);
 }
+
+function applyTheme(theme) {
+    const isLight = theme === "light";
+
+    document.documentElement.dataset.theme = theme;
+
+    themeIcon.classList.toggle("icon-sun", !isLight);
+    themeIcon.classList.toggle("icon-moon", isLight);
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Switch to dark theme" : "Switch to light theme"
+    );
+}
+
+function initializeTheme() {
+    const savedTheme = localStorage.getItem("passgen_theme");
+
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+}
+
+initializeTheme();
+
+themeToggle.addEventListener("click", () => {
+    const currentTheme = document.documentElement.dataset.theme;
+    const newTheme = currentTheme === "light" ? "dark" : "light";
+
+    localStorage.setItem("passgen_theme", newTheme);
+    applyTheme(newTheme);
+});
 
 passwordLength.addEventListener("input", () => {
     lengthValue.textContent = passwordLength.value;

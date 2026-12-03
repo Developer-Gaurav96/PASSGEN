@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PASSGEN - Simple · Secure · Yours</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("passgen_theme");
+
+            document.documentElement.dataset.theme =
+                savedTheme === "light" ? "light" : "dark";
+        })();
+    </script>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 

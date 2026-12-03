@@ -6,6 +6,23 @@
     --text-secondary: #A1A8B3;
     --accent-primary: #22C785;
     --icon-primary: #E8EDF2;
+    --button-text: #0D0F12;
+    --accent-hover: #1DB77A;
+    --checkbox-check: #0D0F12;
+}
+
+[data-theme="light"] {
+    --bg-primary: #EDEFEF;
+    --bg-card: #F7F8F7;
+    --border-primary: #D8DEDA;
+    --text-primary: #202923;
+    --text-secondary: #68736C;
+    --accent-primary: #168B5A;
+    --icon-primary: #46534B;
+
+    --button-text: #FFFFFF;
+    --accent-hover: #137A4F;
+    --checkbox-check: #FFFFFF;
 }
 
 @font-face {
@@ -353,7 +370,7 @@ body {
     content: "";
     width: 4px;
     height: 8px;
-    border: solid #0D0F12;
+    border: solid var(--checkbox-check);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     margin-top: -2px;
@@ -395,7 +412,7 @@ body {
     margin-top: 26px;
     padding: 14px 18px;
     background: var(--accent-primary);
-    color: #0D0F12;
+    color: var(--button-text);
     border: 1px solid var(--accent-primary);
     border-radius: 10px;
     font-family: "Geist", sans-serif;
@@ -406,7 +423,7 @@ body {
 }
 
 .generate-button:hover {
-    background: #1DB77A;
+    background: var(--accent-hover);
     transform: translateY(-1px);
 }
 
@@ -508,6 +525,13 @@ body {
     -webkit-mask-image: url("/static/icons/sun.svg");
 }
 
+.icon-moon {
+    width: 19px;
+    height: 19px;
+    mask-image: url("/static/icons/moon.svg");
+    -webkit-mask-image: url("/static/icons/moon.svg");
+}
+
 .icon-lock {
     mask-image: url("/static/icons/lock-line.svg");
     -webkit-mask-image: url(/static/icons/lock-line.svg);
@@ -528,7 +552,7 @@ body {
 .icon-refresh {
     width: 23px;
     height: 23px;
-    background-color: #0D0F12;
+    background-color: var(--button-text);
     mask-image: url("/static/icons/refresh-rounded.svg");
     -webkit-mask-image: url("/static/icons/refresh-rounded.svg")
 }
@@ -830,3 +854,17 @@ body {
     }
 }
 
+body,
+.header,
+.generator-card,
+.password-display,
+.copy-button,
+.theme-toggle,
+.option-item,
+.length-value,
+.word-count-section select {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
