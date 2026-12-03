@@ -80,55 +80,90 @@
 
                     <div class="length-section">
 
-                        <div class="options-section">
-                            <h3>Character types</h3>
-
-                            <div class="options-grid">
-                                <label class="option-item">
-                                    <input type="checkbox" id="uppercase" checked>
-                                    <span>Uppercase (A–Z)</span>
-                                </label>
-
-                                <label class="option-item">
-                                    <input type="checkbox" id="lowercase" checked>
-                                    <span>Lowercase (a–z)</span>
-                                </label>
-
-                                <label class="option-item">
-                                    <input type="checkbox" id="numbers" checked>
-                                    <span>Numbers (0–9)</span>
-                                </label>
-
-                                <label class="option-item">
-                                    <input type="checkbox" id="symbols" checked>
-                                    <span>Symbols (!@#$)</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <button class="generate-button" id="generatePassword" type="button">
-                            <span>Generate Password</span>
-                            <img src="{{ url_for('static', filename='icons/refresh-rounded.svg') }}" alt="">
-                        </button>
-
                         <div class="length-header">
                             <label for="passwordLength">Password length</label>
                             <span class="length-value" id="lengthValue">16</span>
                         </div>
 
-
                         <input type="range" id="passwordLength" min="8" max="64" value="16" step="1">
+
                     </div>
+
+                    <div class="options-section">
+                        <h3>Character types</h3>
+
+                        <div class="options-grid">
+                            <label class="option-item">
+                                <input type="checkbox" id="uppercase" checked>
+                                <span>Uppercase (A–Z)</span>
+                            </label>
+
+                            <label class="option-item">
+                                <input type="checkbox" id="lowercase" checked>
+                                <span>Lowercase (a–z)</span>
+                            </label>
+
+                            <label class="option-item">
+                                <input type="checkbox" id="numbers" checked>
+                                <span>Numbers (0–9)</span>
+                            </label>
+
+                            <label class="option-item">
+                                <input type="checkbox" id="symbols" checked>
+                                <span>Symbols (!@#$)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="generate-button" id="generatePassword" type="button">
+                        <span>Generate Password</span>
+                        <img src="{{ url_for('static', filename='icons/refresh-rounded.svg') }}" alt="">
+                    </button>
 
                 </section>
 
                 <section class="generator-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <img src="{{ url_for('static', filename='icons/key-outline-regular.svg') }}" alt=""
+                                class="card-icon">
+
+                            <div>
+                                <h2>Passphrase Generator</h2>
+                                <p>Create a memorable passphrase.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="password-display">
+                        <span class="password-value" id="passphraseOutput">Your passphrase will appear her</span>
+
+                        <button class="copy-button" id="copyPassphrase" type="button" aria-label="Copy passphrase">
+                            <img src="{{ url_for('static', filename='icons/copy.svg') }}" alt="">
+
+                        </button>
+                    </div>
+
+                    <p class="passphrase-description">
+                        Combine randomly selected words to create a passphrase that's easier to remember.
+                    </p>
+
+                    <button class="generate-button" id="generatePassphrase" type="button">
+                        <span>Generate Passphrase</span>
+                        <img src="{{ url_for('static', filename='icons/refresh-rounded.svg') }}" alt="">
+                    </button>
 
                 </section>
 
             </div>
         </div>
     </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>PASSGEN <span>·</span> Made with Python and Flask</p>
+        </div>
+    </footer>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

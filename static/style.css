@@ -407,6 +407,7 @@ body {
     margin-bottom: 14px;
 }
 
+
 .option-item:focus-within {
     border-color: var(--accent-primary);
     outline: 2px solid rgba(34, 199, 133, 0.15);
@@ -452,4 +453,51 @@ body {
 .generate-button img{
     width: 17px;
     height: 17px;
+}
+
+.passphrase-description {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.length-section {
+    margin-top: 28px;
+    margin-bottom: 24px;
+}
+
+.generator-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.generator-card {
+    height: auto;
+    min-width: 0;
+}
+
+.footer {
+    border-top: 1px solid var(--border-primary);
+    padding: 22px 0;
+    margin-top: 24px;
+}
+
+.footer-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-content p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 0.2px;
+}
+
+.footer-content span{
+    color: var(--accent-primary);
+    padding: 0 4px;
 }
