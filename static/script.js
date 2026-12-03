@@ -12,6 +12,13 @@ const symbols = document.getElementById("symbols")
 const strengthLabel = document.getElementById("strengthLabel");
 const strengthBar = document.getElementById("strengthBar")
 
+const generatePassphraseButton = document.getElementById("generatePassphrase");
+const passphraseOutput = document.getElementById("passphraseOutput");
+const passphraseWordCount = document.getElementById("passphraseWordCount");
+
+const copyPasswordButton = document.getElementById("copyPassword");
+const copyPassphraseButton = document.getElementById("copyPassphrase");
+
 function calculatePasswordStrength(password) {
     let score = 0;
 
@@ -58,6 +65,27 @@ function updatePasswordStrength(password) {
     strengthBar.style.backgroundColor = color;
 }
 
+async function copyToClipboard(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+function showCopyFeedback(button) {
+    const originalIcon = button.innerHTML;
+
+    button.innerHTML = `
+        <img src="/static/icons/check-rounded.svg" alt="">
+    `;
+
+    setTimeout(() => {
+        button.innerHTML = originalIcon;
+    }, 1500);
+}
+
 passwordLength.addEventListener("input", () => {
     lengthValue.textContent = passwordLength.value;
 })
@@ -89,3 +117,58 @@ generatePasswordButton.addEventListener("click", async () => {
     passwordOutput.textContent = data.password;
     updatePasswordStrength(data.password)
 })
+
+generatePassphraseButton.addEventListener("click", async () => {
+    const settings = {
+        word_count: Number(passphraseWordCount.value)
+    };
+
+    const response = await fetch("/generate-passphrase", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(settings)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.error);
+        return;
+    }
+
+    passphraseOutput.textContent = data.passphrase;
+});
+
+copyPasswordButton.addEventListener("click", async () => {
+    const password = passwordOutput.textContent.trim();
+
+    if (!password || password === "Password will appear here") {
+        return;
+    }
+
+    const copied = await copyToClipboard(password);
+
+    if (copied) {
+        showCopyFeedback(copyPasswordButton);
+    } else {
+        alert("Unable to copy password.");
+    }
+});
+
+copyPassphraseButton.addEventListener("click", async () => {
+    const passphrase = passphraseOutput.textContent.trim();
+
+    if (!passphrase || passphrase === "Your passphrase will appear here") {
+        return;
+    }
+
+    const copied = await copyToClipboard(passphrase);
+
+    if (copied) {
+        showCopyFeedback(copyPassphraseButton);
+    } else {
+        alert("Unable to copy passphrase.");
+    }
+});

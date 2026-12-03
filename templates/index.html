@@ -55,7 +55,7 @@
 
                     <div class="password-display">
                         <span class="password-value" id="passwordOutput">
-                            Password wil appear here
+                            Password will appear here
                         </span>
 
                         <button class="copy-button" id="copyPassword" type="button" aria-label="Copy password">
@@ -136,7 +136,7 @@
                     </div>
 
                     <div class="password-display">
-                        <span class="password-value" id="passphraseOutput">Your passphrase will appear her</span>
+                        <span class="password-value" id="passphraseOutput">Your passphrase will appear here</span>
 
                         <button class="copy-button" id="copyPassphrase" type="button" aria-label="Copy passphrase">
                             <img src="{{ url_for('static', filename='icons/copy.svg') }}" alt="">
@@ -147,6 +147,17 @@
                     <p class="passphrase-description">
                         Combine randomly selected words to create a passphrase that's easier to remember.
                     </p>
+
+                    <div class="word-count-section">
+                        <label for="passphraseWordCount">Number of words</label>
+
+                        <select id="passphraseWordCount">
+                            <option value="3">3 words</option>
+                            <option value="4" selected>4 words</option>
+                            <option value="5">5 words</option>
+                            <option value="6">6 words</option>
+                        </select>
+                    </div>
 
                     <button class="generate-button" id="generatePassphrase" type="button">
                         <span>Generate Passphrase</span>
