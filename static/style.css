@@ -132,43 +132,6 @@ body {
     min-width: 0;
 }
 
-@media (max-width: 768px) {
-    .generator-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .generator-card {
-        padding: 22px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-}
-
-@media (max-width: 480px) {
-    .main-content {
-        padding: 40px 0 32px;
-    }
-
-    .container {
-        width: 92%;
-    }
-
-    .hero h1 {
-        font-size: 27px;
-    }
-
-    .hero p {
-        font-size: 14px;
-    }
-
-    .generator-card {
-        padding: 18px;
-    }
-}
-
 .card-header {
     margin-bottom: 24px;
 }
@@ -200,8 +163,8 @@ body {
 .password-display {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: flex-start;
+    gap: 10px;
     padding: 16px;
     background: var(--bg-primary);
     border: 1px solid var(--border-primary);
@@ -620,3 +583,250 @@ body {
     background-position: right 14px center;
     background-size: 16px;
 }
+
+.clear-button {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-clear {
+    width: 17px;
+    height: 17px;
+    background-color: #EF4444;
+    mask-image: url("/static/icons/cross-svgrepo-com.svg");
+    -webkit-mask-image: url("/static/icons/cross-svgrepo-com.svg");
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+.clear-button.has-value:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #EF4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+}
+
+.clear-button.has-value:hover .icon-clear {
+    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.8));
+}
+
+.password-value {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-value {
+    color: var(--text-secondary);
+}
+
+.password-value.has-value {
+    color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+    .container {
+        width: 92%;
+    }
+
+    .generator-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .generator-card {
+        padding: 26px;
+    }
+
+    .main-content {
+        padding: 44px 0 40px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+
+    .header-content {
+        min-height: 68px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .brand-text h2 {
+        font-size: 17px;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .main-content {
+        padding: 36px 0 32px;
+    }
+
+    .hero {
+        margin-bottom: 28px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .generator-grid {
+        gap: 18px;
+    }
+
+    .generator-card {
+        padding: 22px;
+        border-radius: 14px;
+    }
+
+    .card-header {
+        margin-bottom: 20px;
+    }
+
+    .card-title h2 {
+        font-size: 17px;
+    }
+
+    .password-display {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .password-value {
+        font-size: 14px;
+    }
+
+    .copy-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .clear-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .options-grid {
+        gap: 9px;
+    }
+
+    .option-item {
+        padding: 12px 10px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .generate-button {
+        padding: 13px 16px;
+        font-size: 13px;
+    }
+
+    .footer {
+        padding: 20px 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        width: 94%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .generator-card {
+        padding: 17px;
+    }
+
+    .card-title {
+        gap: 8px;
+    }
+
+    .card-title h2 {
+        font-size: 16px;
+    }
+
+    .card-title p {
+        font-size: 12px;
+    }
+
+    .password-display {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .password-value {
+        font-size: 13px;
+    }
+
+    .copy-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .clear-button {
+        width: 30px;
+        height: 30px;
+    }
+
+    .option-item {
+        padding: 11px 8px;
+        font-size: 11px;
+        gap: 7px;
+    }
+
+    .option-item input {
+        width: 15px;
+        height: 15px;
+    }
+
+    .generate-button {
+        font-size: 12px;
+        gap: 8px;
+    }
+}
+

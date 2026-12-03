@@ -19,6 +19,9 @@ const passphraseWordCount = document.getElementById("passphraseWordCount");
 const copyPasswordButton = document.getElementById("copyPassword");
 const copyPassphraseButton = document.getElementById("copyPassphrase");
 
+const clearPasswordButton = document.getElementById("clearPassword");
+const clearPassphraseButton = document.getElementById("clearPassphrase");
+
 function calculatePasswordStrength(password) {
     let score = 0;
 
@@ -65,6 +68,39 @@ function updatePasswordStrength(password) {
     strengthBar.style.backgroundColor = color;
 }
 
+function saveGeneratedValues() {
+    sessionStorage.setItem("passgen_password", passwordOutput.textContent.trim());
+    sessionStorage.setItem("passgen_passphrase", passphraseOutput.textContent.trim());
+}
+
+function restoreGeneratedValues() {
+    const savedPassword = sessionStorage.getItem("passgen_password");
+    const savedPassphrase = sessionStorage.getItem("passgen_passphrase");
+
+    if (savedPassword) {
+        passwordOutput.textContent = savedPassword;
+        updatePasswordStrength(savedPassword);
+    }
+
+    if (savedPassphrase) {
+        passphraseOutput.textContent = savedPassphrase;
+    }
+}
+
+restoreGeneratedValues();
+
+updateClearButton(
+    clearPasswordButton,
+    passwordOutput,
+    "Password will appear here"
+);
+
+updateClearButton(
+    clearPassphraseButton,
+    passphraseOutput,
+    "Your passphrase will appear here"
+);
+
 async function copyToClipboard(text) {
     try {
         await navigator.clipboard.writeText(text);
@@ -84,6 +120,16 @@ function showCopyFeedback(button) {
     setTimeout(() => {
         button.innerHTML = originalIcon;
     }, 1500);
+}
+
+function updateOutputStyle(output, placeholder) {
+    const hasValue = output.textContent.trim() !== placeholder;
+    output.classList.toggle("has-value", hasValue);
+}
+
+function updateClearButton(button, output, placeholder) {
+    const hasValue = output.textContent.trim() !== placeholder;
+    button.classList.toggle("has-value", hasValue);
 }
 
 passwordLength.addEventListener("input", () => {
@@ -116,6 +162,13 @@ generatePasswordButton.addEventListener("click", async () => {
 
     passwordOutput.textContent = data.password;
     updatePasswordStrength(data.password)
+    saveGeneratedValues();
+
+    updateClearButton(
+        clearPasswordButton,
+        passwordOutput,
+        "Password will appear here"
+    );
 })
 
 generatePassphraseButton.addEventListener("click", async () => {
@@ -139,6 +192,14 @@ generatePassphraseButton.addEventListener("click", async () => {
     }
 
     passphraseOutput.textContent = data.passphrase;
+    saveGeneratedValues();
+
+    updateClearButton(
+        clearPassphraseButton,
+        passphraseOutput,
+        "Your passphrase will appear here"
+    );
+
 });
 
 copyPasswordButton.addEventListener("click", async () => {
@@ -171,4 +232,33 @@ copyPassphraseButton.addEventListener("click", async () => {
     } else {
         alert("Unable to copy passphrase.");
     }
+});
+
+clearPasswordButton.addEventListener("click", () => {
+    passwordOutput.textContent = "Password will appear here";
+
+    sessionStorage.removeItem("passgen_password");
+
+    strengthLabel.textContent = "Not generated";
+    strengthBar.style.width = "0%";
+    strengthBar.style.backgroundColor = "transparent";
+
+    updateClearButton(
+        clearPasswordButton,
+        passwordOutput,
+        "Password will appear here"
+    );
+
+});
+
+clearPassphraseButton.addEventListener("click", () => {
+    passphraseOutput.textContent = "Your passphrase will appear here";
+
+    sessionStorage.removeItem("passgen_passphrase");
+
+    updateClearButton(
+        clearPassphraseButton,
+        passphraseOutput,
+        "Your passphrase will appear here"
+    );
 });
