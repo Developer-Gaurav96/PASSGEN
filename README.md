@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-
-=======
 # PASSGEN
 
 A password and passphrase generator can be created using this web-based app. Users can decide the desired length and type(s) of characters that a password should include and can also generate passphrases using randomly selected words.
