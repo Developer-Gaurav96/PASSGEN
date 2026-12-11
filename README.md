@@ -8,7 +8,7 @@ My aim was to create an easy to use password generation web-app. To do so, I res
 
 ## Application Preview
 
-![See PASSGEN dashboard](assets/passgen_preview.png)
+![PASSGEN working screenshot](assets/passgen_screenshot.png)
 
 ## Design process
 
