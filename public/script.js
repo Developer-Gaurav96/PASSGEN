@@ -117,7 +117,7 @@ function showCopyFeedback(button) {
     const originalIcon = button.innerHTML;
 
     button.innerHTML = `
-        <img src="/static/icons/check-rounded.svg" alt="">
+       <img src="/icons/check-rounded.svg" alt="">
     `;
 
     setTimeout(() => {

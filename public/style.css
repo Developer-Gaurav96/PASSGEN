@@ -27,21 +27,21 @@
 
 @font-face {
     font-family: "Space Grotesk";
-    src: url("/static/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+    src: url("/fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
     font-weight: 300 700;
     font-style: normal;
 }
 
 @font-face {
     font-family: "Geist";
-    src: url("/static/fonts/Geist-VariableFont_wght.ttf") format("truetype");
+    src: url("/fonts/Geist-VariableFont_wght.ttf") format("truetype");
     font-weight: 100 900;
     font-style: normal;
 }
 
 @font-face {
     font-family: "Geist";
-    src: url("/static/fonts/Geist-Italic-VariableFont_wght.ttf") format("truetype");
+    src: url("/fonts/Geist-Italic-VariableFont_wght.ttf") format("truetype");
     font-weight: 100 900;
     font-style: italic;
 }
@@ -528,40 +528,40 @@ body {
 .icon-sun {
     width: 19px;
     height: 19px;
-    mask-image: url("/static/icons/sun.svg");
-    -webkit-mask-image: url("/static/icons/sun.svg");
+    mask-image: url("/icons/sun.svg");
+    -webkit-mask-image: url("/icons/sun.svg");
 }
 
 .icon-moon {
     width: 19px;
     height: 19px;
-    mask-image: url("/static/icons/moon.svg");
-    -webkit-mask-image: url("/static/icons/moon.svg");
+    mask-image: url("/icons/moon.svg");
+    -webkit-mask-image: url("/icons/moon.svg");
 }
 
 .icon-lock {
-    mask-image: url("/static/icons/lock-line.svg");
-    -webkit-mask-image: url(/static/icons/lock-line.svg);
+    mask-image: url("/icons/lock-line.svg");
+    -webkit-mask-image: url(/icons/lock-line.svg);
 }
 
 .icon-key {
-    mask-image: url("/static/icons/key-outline-regular.svg");
-    -webkit-mask-image: url("/static/icons/key-outline-regular.svg");
+    mask-image: url("/icons/key-outline-regular.svg");
+    -webkit-mask-image: url("/icons/key-outline-regular.svg");
 }
 
 .icon-copy {
     width: 17px;
     height: 17px;
-    mask-image: url("/static/icons/copy.svg");
-    -webkit-mask-image: url("/static/icons/copy.svg");
+    mask-image: url("/icons/copy.svg");
+    -webkit-mask-image: url("/icons/copy.svg");
 }
 
 .icon-refresh {
     width: 23px;
     height: 23px;
     background-color: var(--button-text);
-    mask-image: url("/static/icons/refresh-rounded.svg");
-    -webkit-mask-image: url("/static/icons/refresh-rounded.svg")
+    mask-image: url("/icons/refresh-rounded.svg");
+    -webkit-mask-image: url("/icons/refresh-rounded.svg")
 }
 
 .card-icon {
@@ -632,8 +632,8 @@ body {
     width: 17px;
     height: 17px;
     background-color: #EF4444;
-    mask-image: url("/static/icons/cross-svgrepo-com.svg");
-    -webkit-mask-image: url("/static/icons/cross-svgrepo-com.svg");
+    mask-image: url("/icons/cross-svgrepo-com.svg");
+    -webkit-mask-image: url("/icons/cross-svgrepo-com.svg");
     mask-repeat: no-repeat;
     mask-position: center;
     mask-size: contain;
